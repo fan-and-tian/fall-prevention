@@ -1,0 +1,73 @@
+{
+ "model": "paper-init v0",
+ "obs_len": 10,
+ "inputs": {
+  "fall_typical": [
+   3,
+   3,
+   2,
+   1,
+   1,
+   5,
+   4,
+   2,
+   1,
+   1
+  ],
+  "fall_lateral": [
+   3,
+   2,
+   2,
+   1,
+   5,
+   5,
+   3,
+   2,
+   1,
+   1
+  ],
+  "adl_walk": [
+   3,
+   4,
+   3,
+   4,
+   3,
+   4,
+   3,
+   4,
+   3,
+   4
+  ],
+  "adl_sitdown": [
+   3,
+   3,
+   4,
+   4,
+   3,
+   3,
+   2,
+   2,
+   3,
+   3
+  ],
+  "adl_run": [
+   4,
+   5,
+   4,
+   5,
+   4,
+   5,
+   4,
+   5,
+   4,
+   5
+  ]
+ },
+ "expected_P": {
+  "fall_typical": 0.0,
+  "fall_lateral": 0.0,
+  "adl_walk": 0.0,
+  "adl_sitdown": 0.0,
+  "adl_run": 2e-06
+ }
+}

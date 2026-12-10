@@ -1,0 +1,11 @@
+{
+  "ota_id": "20261210-001",
+  "target": "model_params",
+  "version": "hmm-2026r3",
+  "url": "https://ota.example.com/models/u_001/hmm-2026r3.json",
+  "sha256": "<hex>",
+  "size": 512,
+  "payload_fields": {"pi": [3], "A": [3,3], "B": [3,5], "pth": 0.487},
+  "rollback": "hmm-2026r2",
+  "note": "个性化重估: 灵敏度 91.3%->94.0%"
+}
