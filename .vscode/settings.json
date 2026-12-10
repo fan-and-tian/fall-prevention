@@ -1,0 +1,5 @@
+{
+    "python.analysis.stubPath": "C:\\Users\\13234\\.kendryte\\k230_canmv_pylance\\38e89b4b98ebbebc\\typings",
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    "python.terminal.useEnvFile": true
+}

@@ -1,28 +1,25 @@
-# 设备-云消息协议 v0.1（草案，待与"云端接入口"负责人冻结）
+# 设备-云消息协议 v0.3 —— 对齐学长方案 fall/v1 topic体系（待接入口同学冻结）
 
-## 传输
-MQTT over TCP(量产建议 TLS + 4G Cat.1)，Topic 根: fd/{productKey}/{deviceId}/
+Topic 根: fall/v1/{device_id}/...  (模型分发: fall/v1/{model_version}/model)
 
-| Topic | 方向 | QoS | 触发 |
+| Topic | 方向 | QoS | 说明 |
 |---|---|---|---|
-| telemetry | 上行 | 0 | 周期5min: 电量/信号/累计事件/佩戴状态 |
-| event | 上行 | 1 | 跌倒报警(含二次确认标记) |
-| samples | 上行 | 1 | 事件前后10s原始窗(供云端复核/再训练) |
-| status | 上行 | 1( retained+LWT) | 上下线 |
-| cmd/config | 下行 | 1 | 阈值/参数个性化下发 |
-| cmd/ota | 下行 | 1 | 模型/固件更新清单 |
-| ack | 双向 | 1 | 按 msg_id 确认 |
+| event | 上行 | 1 | 跌倒事件(含5s切片, 仅触发时发), payload见下 |
+| telemetry | 上行 | 0 | 心跳+电量+状态, 5min周期 |
+| ack | 上行 | 1 | 指令应答(按cmd_id) |
+| cmd | 下行 | 1 | 重启/参数调整/开始上传 |
+| ota | 下行 | 1 | 固件/模型升级通知(清单见ota_manifest) |
+| (model) fall/v1/{model_version}/model | 下行 | 1 | 模型二进制分块写入storage分区 |
 
-## event 消息体(JSON)
-{ "msg_id": "uuid", "ts": 1733800000, "user_id": "u_001",
-  "type": "fall", "confidence": 0.87, "model_ver": "hmm-2026r3",
-  "confirm": "edge_only",            // edge_only | cloud_confirmed | rejected
-  "battery": 82, "win_summary": {"peak_g": 2.7, "freefall_ms": 260, "post_still_s": 8} }
+event payload(与学长方案4.2一致):
+msg_id / device_id / ts / type / confidence / trigger("rule"|"rule+model"|"rule_fallback")
+firmware_ver / model_ver / window{rate_hz:50, samples:256, axis:"a_mag", unit:"g"}
+features{peak_g, valley_g, stillness_s, mean_g} / raw: base64(int8[256])
 
-## ota 清单(cmd/ota) —— 示例见 ota_manifest.example.json
-规则: 设备校验 sha256+size -> 下载 -> 双分区/参数备份 -> 生效 -> 上报新版本; 失败自动回滚。
-先做"参数级OTA"(只下发 fall_model.h 对应的JSON参数), 固件级OTA后置。
+增量约定(我方需求, 学长方案没有的):
+- confirm字段: 云端教师模型复核结果由服务端补写(设备只管发event, /v1/confirm在服务内部)
+- 幂等: 服务端按msg_id去重; 断网本地队列+指数退避补传
+- ota清单: {ota_id,target:"model"|"firmware",version,url,sha256,size,chunk_bytes,rollback}
+- 模型包版本目录: /v1/model/{user_id|default} 返回当前生效版本+阈值(替代v0.2的cmd/config阈值字段)
 
-## 安全与合规底线(市场化必须)
-- 每设备独立三元组(clientId/username/deviceSecret), 服务端限流。
-- 老人位置/行为数据按敏感个人信息处理: 最小化上传、存储加密、可导出可删除。
+安全: 每设备三元组 + TLS; ACL按device_id限topic; 敏感数据脱敏/授权/加密/可删

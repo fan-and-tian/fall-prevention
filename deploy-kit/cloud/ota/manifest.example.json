@@ -1,0 +1,13 @@
+{
+  "ota_id": "20261210-001",
+  "target": "model",
+  "version": "cnn-m2026r3",
+  "url": "https://ota.example.com/fall/v1/cnn-m2026r3/model",
+  "sha256": "<hex>",
+  "size": 17408,
+  "chunk_bytes": 1024,
+  "rollback": "cnn-m2026r2",
+  "gray": { "percent": 1, "device_whitelist": [] },
+  "compat": { "min_fw": "1.2.0", "arch": "esp32s3", "preproc": "rs50-norm981-v1" },
+  "note": "int8-QAT; 独立受试者召回95.2%; 门禁通过: 误报0.8/天"
+}

@@ -1,0 +1,40 @@
+# 全项目唯一参数真源(single source of truth) —— 改这里, 不改代码
+# 训练/导出/端侧/云端/OTA 五处必须引用本文件, 防止参数漂移
+signal:
+  rate_hz: 50                 # 端侧ODR与训练统一
+  window_points: 256          # 5.12s = 冲击前2s + 冲击后3s
+  magnitude: a = sqrt(ax^2+ay^2+az^2)
+  normalize_div: 9.81         # m/s^2 -> g ; 端侧预处理必须与此一致
+  resample_from_hz: 200       # SisFall原始
+  resample_method: TBD        # 本周末实验后拍板: decimate_4 | boxcar_mean_4  <== 待你填
+model_budget:
+  flash_kb_max: 20
+  arena_kb_max: 60
+  latency_ms_max: 200
+  consistency_tol: 1.0e-4
+gate:                          # 评估门禁(P1验收即发布门禁)
+  recall_min: 0.95
+  fp_per_day_max: 1.0
+  split: leave-one-subject-out # 严禁随机切窗
+cloud:
+  topics_root: fall/v1
+  inference_port: 8000
+  emqx_mqtt_port: 1883
+  emqx_dash_port: 18083
+  engine: llm
+  llm:
+    url: https://open.bigmodel.cn/api/paas/v4/chat/completions
+    model: glm-4-flash
+    temperature: 0.0
+    timeout_s: 8   # 演示期放宽; 生产目标3s+超时兜底照报(见交付说明)
+    max_tokens: 200
+    prompt: "你是跌倒复核助手。输入是端侧事件的结构化特征(peak_g冲击峰、valley_g失重谷、stillness_s随后静止秒、edge_prob端侧概率、trigger触发源)。判断是否真实跌倒。只输出一个JSON对象，不要多余文字或代码块标记：{\"confirmed\":true/false,\"prob\":0到1,\"reason\":\"一句话依据\",\"family_message\":\"给家属的平静通知文案，含地点与查看建议\"}。判据参考：谷<0.5g且峰>2g且静止>1.5s倾向真跌倒；只有冲击无谷无静止倾向误报。特征不足或不确定时confirmed取true(宁可误报不漏报)。"
+ota:
+  chunk_bytes: 1024
+  gray_stages: [1, 10, 100]
+  rollback: required
+edge_api:
+  fn_init: int model_init(void)
+  fn_run: "float model_run(const int8_t win[256])"
+  fn_ver: const char* model_version(void)
+  error_codes: {OK: 0, NO_MEM: -1, BAD_MODEL: -2, BAD_VER: -3}

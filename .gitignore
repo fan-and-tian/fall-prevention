@@ -1,5 +1,20 @@
+# 只留本地, 不入库: 数据集 / 文档 / 个人工作区
 data/
 docs/
-.pio/
+项目工作/
+edge-ai/README.md
+.env
+# Python
 __pycache__/
 *.pkl
+.ipynb_checkpoints/
+.venv/
+# 构建产物
+.pio/
+build/
+dist/
+# 杂项
+*.log
+Thumbs.db
+desktop.ini
+README.md

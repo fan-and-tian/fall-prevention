@@ -1,3 +1,6 @@
+/* [方案对账v0.3] 本文件=论文HMM参考实现(100Hz/50点窗)。正式版以学长方案为准:
+ *   50Hz采样 / 256点窗(5.12s) / 归一化除以9.81 / 规则状态机触发后推理 / int8 1D-CNN(TFLM)。
+ *   保留价值: 学完整条"数据->模型包"管道后, 换CNN只动推理入口。详见 docs/方案对账_学长方案.md */
 /* M0/M3 骨架: M5StickC Plus2 (ESP32) —— 100Hz采集 -> 滑窗 -> HMM -> 本地报警
  * 编译: VSCode + PlatformIO (env: m5stick-c)。采集模式输出CSV, 供 edge-ai 训练用。
  * 注意: M5Unified 的 getAccel 单位为 g, 与论文 asvm 定义一致。 */
@@ -57,3 +60,4 @@ void loop(void) {
     if (p >= g_fall_model.pth) { if (++hits >= ALARM_HITS) { hits = 0; trigger_alarm(); } }
     else if (hits > 0) hits--;
 }
+

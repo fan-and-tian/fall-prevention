@@ -1,0 +1,20 @@
+# 本地联调拓扑(对齐学长方案5.1; 生产由云服务器同学改造成正式部署)
+services:
+  emqx:
+    image: emqx/emqx:5.8
+    ports: ["1883:1883", "18083:18083"]   # 面板 admin/public
+  tdengine:
+    image: tdengine/tdengine:3.3.2.0
+    ports: ["6041:6041"]
+  postgres:
+    image: postgres:16-alpine
+    environment: {POSTGRES_DB: fall, POSTGRES_USER: fall, POSTGRES_PASSWORD: "***"}
+  redis:
+    image: redis:7-alpine
+  inference:
+    build: ../services/inference
+    ports: ["8000:8000"]
+    volumes: ["../../../config/params.yaml:/cfg/params.yaml:ro"]
+    environment:
+      LLM_KEY: ${LLM_KEY}
+      FALL_PARAMS: /cfg/params.yaml

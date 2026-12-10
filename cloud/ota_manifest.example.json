@@ -1,11 +1,13 @@
 {
   "ota_id": "20261210-001",
-  "target": "model_params",
-  "version": "hmm-2026r3",
-  "url": "https://ota.example.com/models/u_001/hmm-2026r3.json",
+  "target": "model",
+  "version": "cnn-m2026r3",
+  "url": "https://ota.example.com/fall/v1/cnn-m2026r3/model",
   "sha256": "<hex>",
-  "size": 512,
-  "payload_fields": {"pi": [3], "A": [3,3], "B": [3,5], "pth": 0.487},
-  "rollback": "hmm-2026r2",
-  "note": "个性化重估: 灵敏度 91.3%->94.0%"
+  "size": 17408,
+  "chunk_bytes": 1024,
+  "rollback": "cnn-m2026r2",
+  "gray": { "percent": 1, "device_whitelist": [] },
+  "compat": { "min_fw": "1.2.0", "arch": "esp32s3", "preproc": "rs50-norm981-v1" },
+  "note": "int8-QAT; 独立受试者召回95.2%; 门禁通过: 误报0.8/天"
 }
