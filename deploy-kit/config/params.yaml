@@ -21,11 +21,25 @@ gate:
 
 cloud:
   topics_root: fall/v1
-  inference_port: 8000
+  inference_port: 9001
+  gateway_port: 8000
   emqx_mqtt_port: 1883
   emqx_dash_port: 18083
-  engine: llm
+  high_conf_direct: 0.85
+  confirm_timeout_s: 3
+  fail_open: true
+  confirm_thresh: 0.7
+  engine: teacher
+  teacher_path: models/teacher.onnx
+  model:
+    version: cnn-m2026r1
+    pth: 0.7
+    sha256: pending
+  default_copy:
+    fall: "检测到疑似跌倒，已通知家属，请查看设备位置与实时画面。"
+    false_alarm: "本次为误报，设备状态正常，无需处理。"
   llm:
+    enabled: false
     url: https://open.bigmodel.cn/api/paas/v4/chat/completions
     model: glm-4-flash
     temperature: 0.0

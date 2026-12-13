@@ -16,7 +16,9 @@ ev = {
         "peak_g": 3.2,                    # 加速度峰值（单位 g），跌倒时冲击明显偏高
         "valley_g": 0.3,                  # 后段谷值（单位 g），失重阶段接近 0
         "stillness_s": 2.0                # 跌倒后静止时长（秒），人倒地不动是关键判据
-    }
+    },
+    "confidence": float (os.environ.get ("FAKE_CONF", "0.6")),                    # 端侧概率: <0.85 走教师同步复核轨(F6双轨)
+    "window_g": [1.0]*100 + [3.0]*10 + [0.3]*20 + [1.0]*126   # 256点模长窗(g): 冲击-失重-静止尾
 }
 
 # 创建客户端，回调 API 用 VERSION2，client_id 固定为 fake-01
@@ -29,6 +31,10 @@ c.loop_start()
 # 发布事件：payload 为 JSON 字符串，QoS 1 保证至少送达一次
 # wait_for_publish() 阻塞到 PUBACK 回来，确保消息真的发出去了再继续往下走
 c.publish(f"{PREFIX}/fake-01/event", json.dumps(ev), qos=1).wait_for_publish()
+if os.environ.get("FAKE_DUAL") == "1":
+    hi = {**ev, "msg_id": ev["msg_id"] + "-hi", "confidence": 0.9}
+    c.publish(f"{PREFIX}/fake-01/event", json.dumps(hi), qos=1).wait_for_publish()
+    print("published", hi["msg_id"])
 
 # 打印消息 ID，方便和下游日志对账
 print("published", ev["msg_id"])

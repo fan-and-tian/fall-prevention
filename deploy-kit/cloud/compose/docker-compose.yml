@@ -1,4 +1,3 @@
-# 本地联调拓扑(对齐学长方案5.1; 生产由云服务器同学改造成正式部署)
 services:
   emqx:
     image: emqx/emqx:5.8
@@ -13,8 +12,14 @@ services:
     image: redis:7-alpine
   inference:
     build: ../services/inference
-    ports: ["8000:8000"]
+    ports: ["9001:9001"]
     volumes: ["../../../config/params.yaml:/cfg/params.yaml:ro"]
     environment:
       LLM_KEY: ${LLM_KEY}
       FALL_PARAMS: /cfg/params.yaml
+  # gateway: 接入口同学服务, 整合挂起中, 恢复后取消注释
+  # gateway:
+  #   build: ../services/gateway
+  #   ports: ["8000:8000"]
+  #   environment:
+  #     BACKEND: http://inference:9001
