@@ -13,10 +13,19 @@ services:
   inference:
     build: ../services/inference
     ports: ["9001:9001"]
-    volumes: ["../../../config/params.yaml:/cfg/params.yaml:ro"]
+    volumes: ["../../config/params.yaml:/cfg/params.yaml:ro", "../../data/profiles:/cfg/profiles"]
     environment:
       LLM_KEY: ${LLM_KEY}
       FALL_PARAMS: /cfg/params.yaml
+      FALL_PROFILE_DIR: /cfg/profiles
+  bridge:
+    image: python:3.12-slim
+    volumes: ["../../scripts:/scripts:ro"]
+    environment:
+      MQTT_HOST: emqx
+      CONFIRM_URL: http://inference:9001/v1/confirm
+    command: sh -c "pip install --no-cache-dir paho-mqtt requests && python /scripts/bridge.py"
+    depends_on: [emqx, inference]      
   # gateway: 接入口同学服务, 整合挂起中, 恢复后取消注释
   # gateway:
   #   build: ../services/gateway

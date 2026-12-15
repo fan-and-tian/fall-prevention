@@ -1,6 +1,7 @@
 # 只留本地, 不入库: 数据集 / 文档 / 个人工作区
 data/
-docs/
+docs/*
+!docs/团队协作契约_v1.md
 项目工作/
 edge-ai/README.md
 .env
@@ -15,6 +16,8 @@ build/
 dist/
 # 杂项
 *.log
+!results/trace.log
 Thumbs.db
 desktop.ini
 README.md
+deploy-kit/cloud/services/inference/models/*.off

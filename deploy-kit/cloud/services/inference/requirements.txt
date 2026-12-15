@@ -2,5 +2,5 @@ fastapi>=0.110
 uvicorn>=0.29
 PyYAML>=6.0
 requests>=2.31
-
 onnxruntime>=1.17
+numpy>=1.26

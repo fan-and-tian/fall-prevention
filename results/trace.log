@@ -1,0 +1,13 @@
+��subscribed fall/v1/+/event
+fall/v1/fake-01/event -> 200 {'msg_id': '768b8dbf-6c71-4d16-ba10-a0c7b23c782c', 'device_id': 'fake-01', 'confirmed': True, 'teacher_prob': 0.9, 'engine': 'llm', 'reason': '谷值小于0.5g且峰值大于2g且静止时间大于1.5秒，符合跌倒特征', 'family_message': '尊敬的家属，您的亲人可能发生了跌倒，请尽快查看监控录像以了解具体情况。'}
+subscribed fall/v1/+/event
+fall/v1/fake-01/event -> {'msg_id': 'd9204205-11b9-410b-afc4-0fda9d89c292', 'device_id': 'fake-01', 'confirmed': True, 'teacher_prob': 0.9, 'engine': 'stub', 'reason': '规则化特征mock判据', 'family_message': ''}
+fall/v1/fake-01/event -> {'msg_id': 'd9204205-11b9-410b-afc4-0fda9d89c292-hi', 'device_id': 'fake-01', 'engine': 'edge-direct', 'confirmed': True, 'prob': 0.9, 'reason': '高置信直推, 不复核'}
+fall/v1/fake-01/event -> {'msg_id': '29d9076d-1013-4bac-ad76-1f7c34aff2df', 'device_id': 'fake-01', 'engine': 'fail-open', 'confirmed': True, 'prob': 0.6, 'reason': 'confirm超时/异常ConnectionError, 照报'}
+subscribed fall/v1/+/event
+subscribed fall/v1/+/event
+fall/v1/fake-01/event -> {'msg_id': '6ab0ac8d-53b8-480e-91fb-7275dbeabfe0', 'device_id': 'fake-01', 'confirmed': True, 'teacher_prob': 0.9012, 'engine': 'teacher-v0', 'reason': '教师v0(训练量小,指标待eval_report)同步复核', 'family_message': ''}
+fall/v1/fake-01/event -> {'msg_id': '6ab0ac8d-53b8-480e-91fb-7275dbeabfe0-hi', 'device_id': 'fake-01', 'engine': 'edge-direct', 'confirmed': True, 'prob': 0.9, 'reason': '高置信直推, 不复核'}
+fall/v1/fake-01/event -> {'msg_id': '0908fa3f-7d56-401a-b287-ae671b78ed38', 'device_id': 'fake-01', 'engine': 'fail-open', 'confirmed': True, 'prob': 0.6, 'reason': 'confirm超时/异常ConnectionError, 照报'}
+fall/v1/fake-01/event -> {'msg_id': '3da4340f-2c04-47c7-a04d-beb9c710d824', 'device_id': 'fake-01', 'confirmed': True, 'teacher_prob': 0.9012, 'engine': 'teacher-v0', 'reason': '教师v0(训练量小,指标待eval_report)同步复核', 'family_message': ''}
+fall/v1/fake-01/event -> {'msg_id': '3da4340f-2c04-47c7-a04d-beb9c710d824-hi', 'device_id': 'fake-01', 'engine': 'edge-direct', 'confirmed': True, 'prob': 0.9, 'reason': '高置信直推, 不复核'}

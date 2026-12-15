@@ -18,8 +18,15 @@ ev = {
         "stillness_s": 2.0                # 跌倒后静止时长（秒），人倒地不动是关键判据
     },
     "confidence": float (os.environ.get ("FAKE_CONF", "0.6")),                    # 端侧概率: <0.85 走教师同步复核轨(F6双轨)
-    "window_g": [1.0]*100 + [3.0]*10 + [0.3]*20 + [1.0]*126   # 256点模长窗(g): 冲击-失重-静止尾
+    "window_g": [[1.0,0,0,0,0,0]]*100 + [[3.0,0,0,0.5,0,0]]*10 + [[0.3,0,0,0,0,0]]*20 + [[1.0,0,0,0,0,0]]*126   # 256x6窗(g): 冲击-失重-静止尾
 }
+_csv = os.environ.get("FAKE_WINDOW_CSV")
+if _csv:
+    import csv as _c
+    _rows = [[float(x) for x in r[:6]] for r in _c.reader(open(_csv, newline="", encoding="utf-8")) if r and not r[0].startswith("#")]
+    assert len(_rows) == 256, "csv 必须 256 行 x 6 列"
+    ev["window_g"] = _rows
+
 
 # 创建客户端，回调 API 用 VERSION2，client_id 固定为 fake-01
 c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="fake-01")

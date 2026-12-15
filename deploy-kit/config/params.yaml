@@ -31,12 +31,21 @@ cloud:
   confirm_thresh: 0.7
   engine: teacher
   teacher_path: models/teacher.onnx
+  teacher_sha256: 7798d316de1d6c3ebbef83c1bbe6e5e6ef6ebca1cda28f1470070543c476a0e2
+  quant_scale: {acc: 0.031496, gyro: 3.937008}   # F6定值: 127↔4g / 127↔500dps
+  teacher_input:
+    channels: [ax, ay, az, gx, gy, gz]
+    unit_in: g          # 窗口进来是 g，服务内部乘 acc_scale
+    acc_scale: 9.81     # g -> m/s²，实测得出
+    gyro_scale: 1.0     # 已是 deg/s
+    normalize: none     # 图内无 mean/std 算子
+    gyro_norm: 1.0      # 待蒸馏同学 12-17 给口径
   model:
     version: cnn-m2026r1
     pth: 0.7
-    sha256: pending
+    sha256: pending          # 学生模型未交; 教师哈希归 cloud.teacher_sha256
   default_copy:
-    fall: "检测到疑似跌倒，已通知家属，请查看设备位置与实时画面。"
+    fall: "检测到跌倒风险，已通知家属查看"
     false_alarm: "本次为误报，设备状态正常，无需处理。"
   llm:
     enabled: false

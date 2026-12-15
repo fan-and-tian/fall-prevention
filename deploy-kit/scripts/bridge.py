@@ -1,4 +1,4 @@
-import json, os, requests
+import json, os, requests, threading
 import paho.mqtt.client as mqtt
 
 BROKER = os.environ.get("MQTT_HOST", "127.0.0.1")
@@ -12,7 +12,7 @@ def on_connect(c, u, flags, rc, props=None):
     print("subscribed", f"{PREFIX}/+/event", flush=True)
 
 def on_message(c, u, msg):
-    ev = json.loads(msg.payload)
+    ev = json.loads(msg.payload)                                        
     dev = ev.get("device_id", "unknown")
     conf = float(ev.get("confidence", 0.0))
     if conf >= HIGH:                      # F6 高置信直推, 不等云
@@ -26,6 +26,9 @@ def on_message(c, u, msg):
                    "reason": f"confirm超时/异常{type(ex).__name__}, 照报"}
     payload = {"msg_id": ev.get("msg_id"), "device_id": dev, **out}
     c.publish(f"{PREFIX}/{dev}/confirm", json.dumps(payload, ensure_ascii=False), qos=1)
+    if conf >= HIGH:
+        threading.Thread(target=lambda: requests.post(CONFIRM, json=ev, timeout=TIMEOUT), daemon=True).start()
+
     print(msg.topic, "->", payload, flush=True)
 
 c = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="bridge-v0")
